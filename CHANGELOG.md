@@ -102,3 +102,7 @@ All notable changes to this project will be documented here.
 - Items can no longer be placed by hand into the Basic Planter's output slots
 - Right-clicking the Advanced Planter with an upgrade module when both module slots are full now opens the GUI
 - Clicking a progress bar to view recipes no longer crashes the game when JEI isn't installed
+
+## [4.0.0.5+neoforge-mc26.3] - 2026-11-24
+### Fixed
+- Fixed Croptopia tea and coffee drops  (#16)
