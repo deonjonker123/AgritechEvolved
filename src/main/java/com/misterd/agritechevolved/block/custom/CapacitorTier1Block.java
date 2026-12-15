@@ -3,6 +3,7 @@ package com.misterd.agritechevolved.block.custom;
 import com.misterd.agritechevolved.blockentity.ATEBlockEntities;
 import com.misterd.agritechevolved.blockentity.custom.CapacitorBlockEntity;
 import com.misterd.agritechevolved.component.ATEDataComponents;
+import com.misterd.agritechevolved.util.PosMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -11,7 +12,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -71,7 +71,7 @@ public class CapacitorTier1Block extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof CapacitorBlockEntity capacitor) {
-            ((ServerPlayer) player).openMenu(new SimpleMenuProvider(capacitor, Component.translatable("gui.agritechevolved.capacitor")), pos);
+            ((ServerPlayer) player).openMenu(new PosMenuProvider(capacitor, Component.translatable("gui.agritechevolved.capacitor"), pos));
         }
         return InteractionResult.SUCCESS;
     }

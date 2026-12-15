@@ -2,7 +2,6 @@ package com.misterd.agritechevolved.datagen.custom;
 
 import com.misterd.agritechevolved.block.ATEBlocks;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
 import net.minecraft.data.loot.BlockLootSubProvider;
 import net.minecraft.data.loot.LootTableSubProvider;
 import net.minecraft.world.flag.FeatureFlags;

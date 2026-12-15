@@ -1,6 +1,5 @@
 package com.misterd.agritechevolved.datagen.custom;
 
-import com.misterd.agritechevolved.AgritechEvolved;
 import com.misterd.agritechevolved.item.ATEItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -14,7 +13,7 @@ import java.util.stream.Stream;
 
 public class ATEModelProvider extends ModelProvider {
     public ATEModelProvider(PackOutput output) {
-        super(output, AgritechEvolved.MODID);
+        super(output);
     }
 
     @Override

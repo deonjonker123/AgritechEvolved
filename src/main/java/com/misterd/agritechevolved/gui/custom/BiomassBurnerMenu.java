@@ -150,12 +150,12 @@ public class BiomassBurnerMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory inv) {
         for (int row = 0; row < 3; row++)
             for (int col = 0; col < 9; col++)
-                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 81 + row * 18));
+                addSlot(new Slot(inv, col + row * 9 + 9, 8 + col * 18, 81 + row * 18, Slot.Section.INVENTORY));
     }
 
     private void addPlayerHotbar(Inventory inv) {
         for (int i = 0; i < 9; i++)
-            addSlot(new Slot(inv, i, 8 + i * 18, 139));
+            addSlot(new Slot(inv, i, 8 + i * 18, 139, Slot.Section.HOTBAR));
     }
 
     private static boolean isFuel(ItemStack stack) {
@@ -170,7 +170,7 @@ public class BiomassBurnerMenu extends AbstractContainerMenu {
         private final int index;
 
         BiomassSlot(BiomassBurnerBlockEntity be, int index, int x, int y) {
-            super(new SimpleContainer(be.inventory.size()), index, x, y);
+            super(new SimpleContainer(be.inventory.size()), index, x, y, Section.CONTAINER);
             this.be = be;
             this.index = index;
         }

@@ -2,9 +2,9 @@ package com.misterd.agritechevolved.gui.custom;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -36,8 +36,8 @@ public class CapacitorScreen extends AbstractContainerScreen<CapacitorMenu> {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                 this.leftPos, this.topPos, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
 
@@ -45,7 +45,7 @@ public class CapacitorScreen extends AbstractContainerScreen<CapacitorMenu> {
         if (maxEnergy > 0) {
             int fillWidth = (int) (BAR_W * (double) energy / maxEnergy);
             if (fillWidth > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                         this.leftPos + BAR_X, this.topPos + BAR_Y,
                         0.0F, 154.0F,
                         fillWidth, BAR_H, 256, 256);
@@ -54,7 +54,7 @@ public class CapacitorScreen extends AbstractContainerScreen<CapacitorMenu> {
 
         Component energyText = Component.literal(NumberFormat.getNumberInstance(Locale.US).format(energy) + " RF");
         int barCenterX = this.leftPos + BAR_X + BAR_W / 2;
-        int barCenterY = this.topPos  + BAR_Y + BAR_H / 2 - this.minecraft.font.lineHeight;
+        int barCenterY = this.topPos + BAR_Y + BAR_H / 2 - this.minecraft.font.lineHeight;
         graphics.text(this.minecraft.font, energyText,
                 barCenterX - this.minecraft.font.width(energyText) / 2, barCenterY, 0xFFFFFFFF, true);
 
@@ -64,11 +64,11 @@ public class CapacitorScreen extends AbstractContainerScreen<CapacitorMenu> {
                     barCenterX - this.minecraft.font.width(pctText) / 2, barCenterY + 10, 0xFFCCCCCC, true);
         }
 
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+        super.extractContents(graphics);
+        extractCustomTooltips(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isOver(BAR_X, BAR_Y, BAR_W, BAR_H, mouseX, mouseY)) {
             int energy = menu.getEnergyStored(), maxEnergy = menu.getMaxEnergyStored();
             int transferRate = menu.getTransferRate();
@@ -107,10 +107,7 @@ public class CapacitorScreen extends AbstractContainerScreen<CapacitorMenu> {
                     Component.translatable("tooltip.agritechevolved.capacitor.info_balances").withStyle(ChatFormatting.GRAY),
                     Component.translatable("tooltip.agritechevolved.capacitor.info_automatic").withStyle(ChatFormatting.GRAY)
             ), mouseX, mouseY);
-            return;
         }
-
-        super.extractTooltip(graphics, mouseX, mouseY);
     }
 
     @Override

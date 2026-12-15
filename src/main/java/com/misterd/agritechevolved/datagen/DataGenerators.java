@@ -2,58 +2,32 @@ package com.misterd.agritechevolved.datagen;
 
 import com.misterd.agritechevolved.AgritechEvolved;
 import com.misterd.agritechevolved.datagen.custom.*;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.core.RegistrySetBuilder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
 import net.minecraft.data.loot.LootTableProvider;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
 import net.neoforged.neoforge.data.event.GatherDataRegistryEntriesEvent;
-
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.CompletableFuture;
 
 @EventBusSubscriber(modid = AgritechEvolved.MODID)
 public class DataGenerators {
 
     @SubscribeEvent
     public static void gatherRegistryEntries(GatherDataRegistryEntriesEvent event) {
-        event.add(Registries.LOOT_TABLE, new LootTableProvider(
-                        Set.of(),
-                        List.of(new LootTableProvider.SubProviderEntry(ATELootTableProvider::new, LootContextParamSets.BLOCK))
-                ))
-                .add(ATERecipeProvider.create());
+        event.lootTable(new LootTableProvider.SubProviderEntry(ATELootTableProvider::new, LootContextParamSets.BLOCK)).recipe(ATERecipeProvider::new);
     }
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Client event) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> worldLookup = event.getWorldLookupProvider();
-
-        BlockTagsProvider blockTagsProvider = new ATEBlockTagProvider(packOutput, worldLookup);
-        generator.addProvider(true, blockTagsProvider);
-
-        generator.addProvider(true, new ATEModelProvider(packOutput));
-        generator.addProvider(true, new ATEItemTagProvider(packOutput, worldLookup));
+        event.addProvider(ATEBlockTagProvider::new);
+        event.addProvider(ATEModelProvider::new);
+        event.addProvider(ATEItemTagProvider::new);
     }
 
     @SubscribeEvent
     public static void gatherData(GatherDataEvent.Server event) {
-        DataGenerator generator = event.getGenerator();
-        PackOutput packOutput = generator.getPackOutput();
-        CompletableFuture<HolderLookup.Provider> worldLookup = event.getWorldLookupProvider();
-
-        BlockTagsProvider blockTagsProvider = new ATEBlockTagProvider(packOutput, worldLookup);
-        generator.addProvider(true, blockTagsProvider);
-
-        generator.addProvider(true, new ATEModelProvider(packOutput));
-        generator.addProvider(true, new ATEItemTagProvider(packOutput, worldLookup));
+        event.addProvider(ATEBlockTagProvider::new);
+        event.addProvider(ATEModelProvider::new);
+        event.addProvider(ATEItemTagProvider::new);
     }
 }

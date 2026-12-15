@@ -17,7 +17,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.TooltipDisplay;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -34,207 +34,207 @@ public class ATEBlocks {
     public static final DeferredBlock<Block> ACACIA_PLANTER = registerBlock("basic_acacia_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> BAMBOO_PLANTER = registerBlock("basic_bamboo_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> BIRCH_PLANTER = registerBlock("basic_birch_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> CHERRY_PLANTER = registerBlock("basic_cherry_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> CRIMSON_PLANTER = registerBlock("basic_crimson_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> DARK_OAK_PLANTER = registerBlock("basic_dark_oak_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> JUNGLE_PLANTER = registerBlock("basic_jungle_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> MANGROVE_PLANTER = registerBlock("basic_mangrove_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> OAK_PLANTER = registerBlock("basic_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> SPRUCE_PLANTER = registerBlock("basic_spruce_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> WARPED_PLANTER = registerBlock("basic_warped_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> PALE_OAK_PLANTER = registerBlock("basic_pale_oak_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> POPLAR_PLANTER = registerBlock("basic_poplar_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.WOOD).noOcclusion()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.WOOD).noOcclusion()));
 
     public static final DeferredBlock<Block> ADVANCED_PLANTER = registerBlock("advanced_planter",
             id -> new AdvancedPlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> BIOMASS_BURNER = registerBlock("biomass_burner",
             id -> new BiomassBurnerBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> COMPOSTER = registerBlock("composter",
             id -> new ComposterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> CAPACITOR_TIER_1 = registerBlock("capacitor_tier1",
             id -> new CapacitorTier1Block(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> CAPACITOR_TIER_2 = registerBlock("capacitor_tier2",
             id -> new CapacitorTier2Block(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> CAPACITOR_TIER_3 = registerBlock("capacitor_tier3",
             id -> new CapacitorTier3Block(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> COMPACTED_BIOMASS_BLOCK = registerBlock("compacted_biomass_block",
             id -> new Block(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(1.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(1.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> INFUSED_FARMLAND = registerBlock("infused_farmland",
             id -> new InfusedFarmlandBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(1.0F, 3.0F).sound(SoundType.MOSS).noOcclusion().randomTicks()));
+                    .strength(1.0F, 3.0F).sound(BlockSoundSets.MOSS).noOcclusion().randomTicks()));
 
     public static final DeferredBlock<Block> MULCH = registerBlock("mulch",
             id -> new MulchBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(1.0F, 3.0F).sound(SoundType.MOSS).noOcclusion()));
+                    .strength(1.0F, 3.0F).sound(BlockSoundSets.MOSS).noOcclusion()));
 
     public static final DeferredBlock<Block> SILO = registerBlock("silo",
             id -> new SiloBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> FERT_SPREADER = registerBlock("fertilizer_spreader",
             id -> new FertilizerSpreaderBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> TERRACOTTA_PLANTER = registerBlock("terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> BLACK_TERRACOTTA_PLANTER = registerBlock("black_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> BLUE_TERRACOTTA_PLANTER = registerBlock("blue_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> BROWN_TERRACOTTA_PLANTER = registerBlock("brown_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> CYAN_TERRACOTTA_PLANTER = registerBlock("cyan_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> GRAY_TERRACOTTA_PLANTER = registerBlock("gray_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> GREEN_TERRACOTTA_PLANTER = registerBlock("green_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> LIGHT_BLUE_TERRACOTTA_PLANTER = registerBlock("light_blue_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> LIGHT_GRAY_TERRACOTTA_PLANTER = registerBlock("light_gray_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> LIME_TERRACOTTA_PLANTER = registerBlock("lime_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> MAGENTA_TERRACOTTA_PLANTER = registerBlock("magenta_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> ORANGE_TERRACOTTA_PLANTER = registerBlock("orange_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> PINK_TERRACOTTA_PLANTER = registerBlock("pink_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> PURPLE_TERRACOTTA_PLANTER = registerBlock("purple_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> RED_TERRACOTTA_PLANTER = registerBlock("red_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> WHITE_TERRACOTTA_PLANTER = registerBlock("white_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     public static final DeferredBlock<Block> YELLOW_TERRACOTTA_PLANTER = registerBlock("yellow_terracotta_planter",
             id -> new PlanterBlock(BlockBehaviour.Properties.of()
                     .setId(ResourceKey.create(Registries.BLOCK, id))
-                    .strength(2.0F, 3.0F).sound(SoundType.STONE).noOcclusion().requiresCorrectToolForDrops()));
+                    .strength(2.0F, 3.0F).sound(BlockSoundSets.STONE).noOcclusion().requiresCorrectToolForDrops()));
 
     private static <T extends Block> DeferredBlock<T> registerBlock(String name, Function<Identifier, T> factory) {
         DeferredBlock<T> toReturn = BLOCKS.register(name, factory);

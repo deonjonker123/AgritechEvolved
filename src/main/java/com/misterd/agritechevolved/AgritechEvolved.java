@@ -13,10 +13,19 @@ import com.misterd.agritechevolved.item.ATECreativeTab;
 import com.misterd.agritechevolved.item.ATEItems;
 import com.misterd.agritechevolved.recipe.ATERecipe;
 import com.mojang.logging.LogUtils;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.inventory.MenuAccess;
+import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
+import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimplePreparableReloadListener;
 import net.minecraft.util.profiling.ProfilerFiller;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,13 +34,12 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
-import net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.AddServerReloadListenersEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import org.slf4j.Logger;
 
 @Mod(AgritechEvolved.MODID)
@@ -97,25 +105,28 @@ public class AgritechEvolved {
         }
 
         @SubscribeEvent
-        public static void registerParticleFactories(RegisterParticleProvidersEvent event) {
-
+        public static void registerClientObjects(RegisterEvent event) {
+            event.register(ClientRegistries.BLOCK_ENTITY_RENDERER, helper -> {
+                ber(helper, "planter_block_be", PlanterBlockEntityRenderer::new);
+                ber(helper, "advanced_planter_block_be", AdvancedPlanterBlockEntityRenderer::new);
+            });
+            event.register(ClientRegistries.MENU_SCREEN, helper -> {
+                screen(helper, ATEMenuTypes.PLANTER_BLOCK_MENU, BasicPlanterScreen::new);
+                screen(helper, ATEMenuTypes.ADVANCED_PLANTER_BLOCK_MENU, AdvancedPlanterScreen::new);
+                screen(helper, ATEMenuTypes.COMPOSTER_MENU, ComposterScreen::new);
+                screen(helper, ATEMenuTypes.BURNER_MENU, BiomassBurnerScreen::new);
+                screen(helper, ATEMenuTypes.CAPACITOR_MENU, CapacitorScreen::new);
+                screen(helper, ATEMenuTypes.FERTILIZER_SPREADER_MENU, FertilizerSpreaderScreen::new);
+                screen(helper, ATEMenuTypes.SILO_MENU, SiloScreen::new);
+            });
         }
 
-        @SubscribeEvent
-        public static void registerBER(EntityRenderersEvent.RegisterRenderers event) {
-            event.registerBlockEntityRenderer(ATEBlockEntities.PLANTER_BLOCK_BE.get(), PlanterBlockEntityRenderer::new);
-            event.registerBlockEntityRenderer(ATEBlockEntities.ADVANCED_PLANTER_BLOCK_BE.get(), AdvancedPlanterBlockEntityRenderer::new);
+        private static <B extends BlockEntity, S extends BlockEntityRenderState> void ber(RegisterEvent.RegisterHelper<BlockEntityRendererProvider<?, ?>> helper, String name, BlockEntityRendererProvider<B, S> provider) {
+            helper.register(Identifier.fromNamespaceAndPath(MODID, name), provider);
         }
 
-        @SubscribeEvent
-        public static void registerScreens(RegisterMenuScreensEvent event) {
-            event.register(ATEMenuTypes.PLANTER_BLOCK_MENU.get(), BasicPlanterScreen::new);
-            event.register(ATEMenuTypes.ADVANCED_PLANTER_BLOCK_MENU.get(), AdvancedPlanterScreen::new);
-            event.register(ATEMenuTypes.COMPOSTER_MENU.get(), ComposterScreen::new);
-            event.register(ATEMenuTypes.BURNER_MENU.get(), BiomassBurnerScreen::new);
-            event.register(ATEMenuTypes.CAPACITOR_MENU.get(), CapacitorScreen::new);
-            event.register(ATEMenuTypes.FERTILIZER_SPREADER_MENU.get(), FertilizerSpreaderScreen::new);
-            event.register(ATEMenuTypes.SILO_MENU.get(), SiloScreen::new);
+        private static <M extends AbstractContainerMenu, U extends Screen & MenuAccess<M>> void screen(RegisterEvent.RegisterHelper<MenuScreens.ScreenConstructor<?, ?>> helper, DeferredHolder<MenuType<?>, MenuType<M>> menu, MenuScreens.ScreenConstructor<M, U> constructor) {
+            helper.register(menu.getId(), constructor);
         }
 
         @SubscribeEvent

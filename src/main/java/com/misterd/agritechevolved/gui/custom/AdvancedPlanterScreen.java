@@ -1,11 +1,9 @@
 package com.misterd.agritechevolved.gui.custom;
 
-import com.misterd.agritechevolved.compat.jei.JeiCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -45,15 +43,15 @@ public class AdvancedPlanterScreen extends AbstractContainerScreen<AdvancedPlant
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                 this.leftPos, this.topPos, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
 
         float progress = menu.getGrowthProgress();
         if (progress > 0.0F) {
             int filled = (int) (GROWTH_BAR_H * progress);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+            graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                     this.leftPos + GROWTH_BAR_X, this.topPos + GROWTH_BAR_Y + GROWTH_BAR_H - filled,
                     (float) GROWTH_BAR_TEX_X, (float) (GROWTH_BAR_H - filled),
                     GROWTH_BAR_W, filled, 256, 256);
@@ -63,18 +61,18 @@ public class AdvancedPlanterScreen extends AbstractContainerScreen<AdvancedPlant
         if (maxEnergy > 0) {
             int filled = (int) (ENERGY_BAR_H * ((float) energy / maxEnergy));
             if (filled > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                         this.leftPos + ENERGY_BAR_X, this.topPos + ENERGY_BAR_Y + ENERGY_BAR_H - filled,
                         (float) ENERGY_BAR_TEX_X, (float) (ENERGY_BAR_H - filled),
                         ENERGY_BAR_W, filled, 256, 256);
             }
         }
 
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+        super.extractContents(graphics);
+        extractCustomTooltips(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isOver(GROWTH_BAR_X, GROWTH_BAR_Y, GROWTH_BAR_W, GROWTH_BAR_H + 1, mouseX, mouseY)) {
             float progress = menu.getGrowthProgress();
             graphics.setComponentTooltipForNextFrame(this.font, List.of(
@@ -124,9 +122,7 @@ public class AdvancedPlanterScreen extends AbstractContainerScreen<AdvancedPlant
             graphics.setComponentTooltipForNextFrame(this.font, List.of(
                     Component.translatable("tooltip.agritechevolved.slot.fertilizer")
             ), mouseX, mouseY);
-            return;
         }
-        super.extractTooltip(graphics, mouseX, mouseY);
     }
 
     private boolean isOver(int wx, int wy, int ww, int wh, int mx, int my) {

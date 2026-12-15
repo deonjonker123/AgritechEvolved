@@ -171,7 +171,7 @@ public class ATERecipeProvider extends RecipeProvider {
                 .pattern("III")
                 .pattern("IPI")
                 .pattern("III")
-                .define('P', Tags.Items.GLASS_BLOCKS)
+                .define('P', Tags.BlockItems.GLASS_BLOCKS.item())
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
                 .save(output);
@@ -212,7 +212,7 @@ public class ATERecipeProvider extends RecipeProvider {
                 .pattern("IFI")
                 .pattern("IRI")
                 .define('I', Items.IRON_INGOT)
-                .define('F', Tags.Items.CHESTS)
+                .define('F', Tags.BlockItems.CHESTS.item())
                 .define('R', Items.OBSERVER)
                 .unlockedBy("has_observer", has(Items.OBSERVER))
                 .save(output);
@@ -222,7 +222,7 @@ public class ATERecipeProvider extends RecipeProvider {
                 .pattern("IFI")
                 .pattern("IRI")
                 .define('I', Items.IRON_INGOT)
-                .define('F', Tags.Items.CHESTS)
+                .define('F', Tags.BlockItems.CHESTS.item())
                 .define('R', Items.DISPENSER)
                 .unlockedBy("has_dispenser", has(Items.DISPENSER))
                 .save(output);

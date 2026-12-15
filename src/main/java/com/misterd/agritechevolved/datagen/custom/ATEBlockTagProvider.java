@@ -1,9 +1,9 @@
 package com.misterd.agritechevolved.datagen.custom;
 
-import com.misterd.agritechevolved.AgritechEvolved;
 import com.misterd.agritechevolved.block.ATEBlocks;
 import com.misterd.agritechevolved.util.ATETags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
@@ -14,11 +14,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class ATEBlockTagProvider extends BlockTagsProvider {
     public ATEBlockTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, AgritechEvolved.MODID);
+        super(output, lookupProvider);
     }
 
     private static ResourceKey<Block> key(Block block) {
-        return block.builtInRegistryHolder().key();
+        return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
     }
 
     @Override
@@ -66,7 +66,7 @@ public class ATEBlockTagProvider extends BlockTagsProvider {
                 .add(key(ATEBlocks.PURPLE_TERRACOTTA_PLANTER.get()))
                 .add(key(ATEBlocks.RED_TERRACOTTA_PLANTER.get()))
                 .add(key(ATEBlocks.WHITE_TERRACOTTA_PLANTER.get()))
-                .add(key(ATEBlocks.YELLOW_TERRACOTTA_PLANTER.get()));;
+                .add(key(ATEBlocks.YELLOW_TERRACOTTA_PLANTER.get()));
 
         tag(BlockTags.MINEABLE_WITH_SHOVEL)
                 .add(key(ATEBlocks.INFUSED_FARMLAND.get()))

@@ -1,13 +1,12 @@
 package com.misterd.agritechevolved.datagen.custom;
 
-import com.misterd.agritechevolved.AgritechEvolved;
 import com.misterd.agritechevolved.block.ATEBlocks;
 import com.misterd.agritechevolved.item.ATEItems;
 import com.misterd.agritechevolved.util.ATETags;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
@@ -16,11 +15,11 @@ import java.util.concurrent.CompletableFuture;
 
 public class ATEItemTagProvider extends ItemTagsProvider {
     public ATEItemTagProvider(PackOutput output, CompletableFuture<HolderLookup.Provider> lookupProvider) {
-        super(output, lookupProvider, AgritechEvolved.MODID);
+        super(output, lookupProvider);
     }
 
     private static ResourceKey<Item> key(Item item) {
-        return item.builtInRegistryHolder().key();
+        return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
     }
 
     protected void addTags(HolderLookup.Provider provider) {

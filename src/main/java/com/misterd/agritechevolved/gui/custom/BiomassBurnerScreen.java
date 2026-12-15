@@ -2,9 +2,9 @@ package com.misterd.agritechevolved.gui.custom;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -49,8 +49,8 @@ public class BiomassBurnerScreen extends AbstractContainerScreen<BiomassBurnerMe
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                 this.leftPos, this.topPos, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
 
@@ -58,7 +58,7 @@ public class BiomassBurnerScreen extends AbstractContainerScreen<BiomassBurnerMe
         if (maxProgress > 0) {
             int filled = (int) (PROGRESS_BAR_H * (double) progress / maxProgress);
             if (filled > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                         this.leftPos + PROGRESS_BAR_X, this.topPos + PROGRESS_BAR_Y + PROGRESS_BAR_H - filled,
                         (float) PROGRESS_BAR_TEX_X, (float) (PROGRESS_BAR_TEX_Y + PROGRESS_BAR_H - filled),
                         PROGRESS_BAR_W, filled, 256, 256);
@@ -69,18 +69,18 @@ public class BiomassBurnerScreen extends AbstractContainerScreen<BiomassBurnerMe
         if (maxEnergy > 0) {
             int filled = (int) (ENERGY_BAR_H * (double) energy / maxEnergy);
             if (filled > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                         this.leftPos + ENERGY_BAR_X, this.topPos + ENERGY_BAR_Y + ENERGY_BAR_H - filled,
                         (float) ENERGY_BAR_TEX_X, (float) (ENERGY_BAR_H - filled),
                         ENERGY_BAR_W, filled, 256, 256);
             }
         }
 
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+        super.extractContents(graphics);
+        extractCustomTooltips(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isOver(ENERGY_BAR_X, ENERGY_BAR_Y, ENERGY_BAR_W, ENERGY_BAR_H, mouseX, mouseY)) {
             int energy = menu.getEnergyStored(), maxEnergy = menu.getMaxEnergyStored();
             NumberFormat fmt = NumberFormat.getNumberInstance(Locale.US);
@@ -128,10 +128,7 @@ public class BiomassBurnerScreen extends AbstractContainerScreen<BiomassBurnerMe
                     Component.translatable("tooltip.agritechevolved.burner.accepts_compacted_biomass").withStyle(ChatFormatting.GREEN),
                     Component.translatable("tooltip.agritechevolved.burner.accepts_compacted_biomass_block").withStyle(ChatFormatting.GREEN)
             ), mouseX, mouseY);
-            return;
         }
-
-        super.extractTooltip(graphics, mouseX, mouseY);
     }
 
     @Override

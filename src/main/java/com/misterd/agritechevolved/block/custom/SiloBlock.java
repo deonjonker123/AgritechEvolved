@@ -2,6 +2,7 @@ package com.misterd.agritechevolved.block.custom;
 
 import com.misterd.agritechevolved.blockentity.ATEBlockEntities;
 import com.misterd.agritechevolved.blockentity.custom.SiloBlockEntity;
+import com.misterd.agritechevolved.util.PosMenuProvider;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -9,7 +10,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Containers;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -68,7 +68,7 @@ public class SiloBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof SiloBlockEntity silo) {
-            ((ServerPlayer) player).openMenu(new SimpleMenuProvider(silo, Component.translatable("gui.agritechevolved.silo")), pos);
+            ((ServerPlayer) player).openMenu(new PosMenuProvider(silo, Component.translatable("gui.agritechevolved.silo"), pos));
         }
         return InteractionResult.SUCCESS;
     }

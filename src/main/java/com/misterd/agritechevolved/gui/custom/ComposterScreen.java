@@ -1,11 +1,9 @@
 package com.misterd.agritechevolved.gui.custom;
 
-import com.misterd.agritechevolved.compat.jei.JeiCompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -44,8 +42,8 @@ public class ComposterScreen extends AbstractContainerScreen<ComposterMenu> {
     }
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                 this.leftPos, this.topPos, 0.0F, 0.0F,
                 this.imageWidth, this.imageHeight, 256, 256);
 
@@ -53,7 +51,7 @@ public class ComposterScreen extends AbstractContainerScreen<ComposterMenu> {
         if (maxProgress > 0) {
             int filled = (int) (PROGRESS_BAR_H * (float) progress / maxProgress);
             if (filled > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                         this.leftPos + PROGRESS_BAR_X, this.topPos + PROGRESS_BAR_Y + PROGRESS_BAR_H - filled,
                         (float) PROGRESS_BAR_TEX_X, (float) (PROGRESS_BAR_H - filled),
                         PROGRESS_BAR_W, filled, 256, 256);
@@ -64,18 +62,18 @@ public class ComposterScreen extends AbstractContainerScreen<ComposterMenu> {
         if (maxEnergy > 0) {
             int filled = (int) (ENERGY_BAR_H * (float) energy / maxEnergy);
             if (filled > 0) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED, GUI_TEXTURE,
+                graphics.blit(GuiPipeline.TEXTURED, GUI_TEXTURE,
                         this.leftPos + ENERGY_BAR_X, this.topPos + ENERGY_BAR_Y + ENERGY_BAR_H - filled,
                         (float) ENERGY_BAR_TEX_X, (float) (ENERGY_BAR_H - filled),
                         ENERGY_BAR_W, filled, 256, 256);
             }
         }
 
-        super.extractContents(graphics, mouseX, mouseY, partialTick);
+        super.extractContents(graphics);
+        extractCustomTooltips(graphics, graphics.mouseX(), graphics.mouseY());
     }
 
-    @Override
-    protected void extractTooltip(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
+    private void extractCustomTooltips(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         if (isOver(PROGRESS_BAR_X, PROGRESS_BAR_Y, PROGRESS_BAR_W, PROGRESS_BAR_H, mouseX, mouseY)) {
             int progress = menu.getProgress(), maxProgress = menu.getMaxProgress();
             int organicItems = menu.getOrganicItemsCollected(), requiredItems = menu.getRequiredOrganicItems();
@@ -107,10 +105,7 @@ public class ComposterScreen extends AbstractContainerScreen<ComposterMenu> {
             graphics.setComponentTooltipForNextFrame(this.font, List.of(
                     Component.translatable("tooltip.agritechevolved.slot.upgrade")
             ), mouseX, mouseY);
-            return;
         }
-
-        super.extractTooltip(graphics, mouseX, mouseY);
     }
 
     private boolean isOver(int wx, int wy, int ww, int wh, int mx, int my) {

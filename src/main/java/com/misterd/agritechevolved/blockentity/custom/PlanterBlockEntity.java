@@ -8,10 +8,10 @@ import com.misterd.agritechevolved.datamap.ATEDataMaps;
 import com.misterd.agritechevolved.datamap.FertilizerData;
 import com.misterd.agritechevolved.datamap.SoilModifierData;
 import com.misterd.agritechevolved.gui.custom.BasicPlanterMenu;
-import com.misterd.agritechevolved.item.ATEItems;
 import com.misterd.agritechevolved.integration.PlanterPostHarvestEvent;
 import com.misterd.agritechevolved.integration.PlanterPreHarvestEvent;
 import com.misterd.agritechevolved.integration.PlanterProcessingTimeEvent;
+import com.misterd.agritechevolved.item.ATEItems;
 import com.misterd.agritechevolved.recipe.ATERecipeTypes;
 import com.misterd.agritechevolved.recipe.CropRecipe;
 import com.misterd.agritechevolved.recipe.DropEntry;
@@ -19,7 +19,7 @@ import com.misterd.agritechevolved.recipe.TreeRecipe;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -645,7 +645,7 @@ public class PlanterBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return this.saveWithoutMetadata(registries);
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 }
