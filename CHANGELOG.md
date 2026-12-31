@@ -109,3 +109,12 @@ All notable changes to this project will be documented here.
 
 ## [5.0.0.0+neoforge-mc26.3] - 2026-12-15
 - Port to 26.4
+
+## [5.1.0.1+neoforge-mc26.4.1] - 2026-12-31
+### Fixed
+- Fixed broken recipe IDs for Biomes O' Plenty and Oh The Biomes We've Gone
+- Mystical Agradditions crops now only load when Mystical Agradditions is installed
+- Merged the Biomes O' Plenty maple recipes into one
+- Removed the missing carved edelwood log drop
+### Removed
+- Removed the Biomes O' Plenty rainbow birch recipe
