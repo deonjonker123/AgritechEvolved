@@ -33,10 +33,10 @@ public class ATERecipeTypes {
             });
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<CropRecipe>> CROP_SERIALIZER =
-            RECIPE_SERIALIZERS.register("crop", () -> new RecipeSerializer<>(CropRecipe.CODEC, CropRecipe.STREAM_CODEC));
+            RECIPE_SERIALIZERS.register("crop", () -> new RecipeSerializer<>(CropRecipe.LENIENT_CODEC, CropRecipe.STREAM_CODEC));
 
     public static final DeferredHolder<RecipeSerializer<?>, RecipeSerializer<TreeRecipe>> TREE_SERIALIZER =
-            RECIPE_SERIALIZERS.register("tree", () -> new RecipeSerializer<>(TreeRecipe.CODEC, TreeRecipe.STREAM_CODEC));
+            RECIPE_SERIALIZERS.register("tree", () -> new RecipeSerializer<>(TreeRecipe.LENIENT_CODEC, TreeRecipe.STREAM_CODEC));
 
     public static void register(IEventBus eventBus) {
         RECIPE_TYPES.register(eventBus);
