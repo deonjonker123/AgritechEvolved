@@ -100,3 +100,10 @@ All notable changes to this project will be documented here.
 ## [3.1.0.9+neoforge-mc26.2] - 2026-12-08
 ### Fixed
 - Fixed Croptopia tea and coffee drops  (#16)
+
+## [3.1.0.10+neoforge-mc26.2] - 2026-12-31
+### Fixed
+- Fixed broken recipe IDs for Biomes O' Plenty and Oh The Biomes We've Gone
+- Mystical Agradditions crops now only load when Mystical Agradditions is installed
+### Removed
+- Removed the Biomes O' Plenty rainbow birch recipe
