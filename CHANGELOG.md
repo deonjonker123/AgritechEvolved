@@ -60,4 +60,4 @@ All notable changes to this project will be documented here.
 
 ## [1.1.0.10+mc-1.21.1] - 2026-12-31
 ### Fixed
-- Fixed a few broken item IDs
+- Fixed a few broken item IDsssss
