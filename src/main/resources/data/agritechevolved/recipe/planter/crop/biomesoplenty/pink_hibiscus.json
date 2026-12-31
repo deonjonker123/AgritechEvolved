@@ -2,17 +2,17 @@
   "neoforge:conditions": [
     {
       "type": "neoforge:mod_loaded",
-      "modid": "biomeswevegone"
+      "modid": "biomesoplenty"
     }
   ],
   "type": "agritechevolved:crop",
-  "seed": "biomeswevegone:japanses_orchid",
+  "seed": "biomesoplenty:pink_hibiscus",
   "soils": [
     "#agritechevolved:tree_soils"
   ],
   "drops": [
     {
-      "item": "biomeswevegone:japanses_orchid",
+      "item": "biomesoplenty:pink_hibiscus",
       "min": 1,
       "max": 1,
       "chance": 1.0
