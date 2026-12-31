@@ -9,17 +9,17 @@
   "drops": [
     {
       "chance": 1.0,
-      "item": "biomeswevegone:japanses_orchid",
+      "item": "biomeswevegone:pale_pumpkin",
       "max": 1,
       "min": 1
     }
   ],
   "seed": {
-    "item": "biomeswevegone:japanses_orchid"
+    "item": "biomeswevegone:pale_pumpkin_seeds"
   },
   "soils": [
     {
-      "tag": "agritechevolved:tree_soils"
+      "tag": "agritechevolved:farmland_soils"
     }
   ]
 }

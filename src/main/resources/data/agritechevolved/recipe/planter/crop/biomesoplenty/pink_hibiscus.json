@@ -9,13 +9,13 @@
   "drops": [
     {
       "chance": 1.0,
-      "item": "biomesoplenty:pink_hibicus",
+      "item": "biomesoplenty:pink_hibiscus",
       "max": 1,
       "min": 1
     }
   ],
   "seed": {
-    "item": "biomesoplenty:pink_hibicus"
+    "item": "biomesoplenty:pink_hibiscus"
   },
   "soils": [
     {

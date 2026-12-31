@@ -57,3 +57,7 @@ All notable changes to this project will be documented here.
 ## [1.1.0.9+mc-1.21.1] - 2026-12-08
 ### Fixed
 - Fixed Croptopia tea and coffee drops  (#16)
+
+## [1.1.0.10+mc-1.21.1] - 2026-12-31
+### Fixed
+- Fixed a few broken item IDs
