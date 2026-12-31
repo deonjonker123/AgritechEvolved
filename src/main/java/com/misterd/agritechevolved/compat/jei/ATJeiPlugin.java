@@ -177,12 +177,16 @@ public class ATJeiPlugin implements IModPlugin {
                 server.getRecipeManager().getRecipes().forEach(holder -> {
                     try {
                         if (holder.value().getType() == ATERecipeTypes.CROP_TYPE.get()) {
-                            PlanterRecipe pr = PlanterRecipe.fromCrop((CropRecipe) holder.value());
+                            CropRecipe crop = (CropRecipe) holder.value();
+                            if (crop.isDisabled()) return;
+                            PlanterRecipe pr = PlanterRecipe.fromCrop(crop);
                             if (recipes.stream().noneMatch(r -> r.getPlant().equals(pr.getPlant()))) {
                                 recipes.add(pr);
                             }
                         } else if (holder.value().getType() == ATERecipeTypes.TREE_TYPE.get()) {
-                            PlanterRecipe pr = PlanterRecipe.fromTree((TreeRecipe) holder.value());
+                            TreeRecipe tree = (TreeRecipe) holder.value();
+                            if (tree.isDisabled()) return;
+                            PlanterRecipe pr = PlanterRecipe.fromTree(tree);
                             if (recipes.stream().noneMatch(r -> r.getPlant().equals(pr.getPlant()))) {
                                 recipes.add(pr);
                             }
