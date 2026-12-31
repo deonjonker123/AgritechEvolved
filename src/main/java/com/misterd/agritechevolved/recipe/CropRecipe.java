@@ -14,27 +14,45 @@ import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.Optional;
 
 public class CropRecipe implements Recipe<SingleRecipeInput> {
 
-    private final Ingredient seed;
+    private final @Nullable Ingredient seed;
     private final List<Ingredient> soils;
     private final List<DropEntry> drops;
 
-    public CropRecipe(Ingredient seed, List<Ingredient> soils, List<DropEntry> drops) {
+    public CropRecipe(@Nullable Ingredient seed, List<Ingredient> soils, List<DropEntry> drops) {
         this.seed = seed;
         this.soils = soils;
         this.drops = drops;
     }
 
-    public Ingredient getSeed() { return seed; }
+    public static CropRecipe disabled() {
+        return new CropRecipe(null, List.of(), List.of());
+    }
+
+    private static CropRecipe fromNetwork(Optional<Ingredient> seed, List<Ingredient> soils, List<DropEntry> drops) {
+        return new CropRecipe(seed.orElse(null), soils, drops);
+    }
+
+    public boolean isDisabled() {
+        return seed == null;
+    }
+
+    public @Nullable Ingredient getSeed() { return seed; }
     public List<Ingredient> getSoils() { return soils; }
     public List<DropEntry> getDrops() { return drops; }
 
+    private Optional<Ingredient> getOptionalSeed() {
+        return Optional.ofNullable(seed);
+    }
+
     public boolean matchesSeed(ItemStack stack) {
-        return seed.test(stack);
+        return seed != null && seed.test(stack);
     }
 
     public boolean matchesSoil(ItemStack stack) {
@@ -46,7 +64,7 @@ public class CropRecipe implements Recipe<SingleRecipeInput> {
 
     @Override
     public boolean matches(SingleRecipeInput input, Level level) {
-        return seed.test(input.item());
+        return matchesSeed(input.item());
     }
 
     @Override
@@ -66,7 +84,7 @@ public class CropRecipe implements Recipe<SingleRecipeInput> {
 
     @Override
     public PlacementInfo placementInfo() {
-        return PlacementInfo.create(seed);
+        return seed == null ? PlacementInfo.NOT_PLACEABLE : PlacementInfo.create(seed);
     }
 
     @Override
@@ -90,10 +108,12 @@ public class CropRecipe implements Recipe<SingleRecipeInput> {
             DropEntry.CODEC.listOf().fieldOf("drops").forGetter(CropRecipe::getDrops)
     ).apply(instance, CropRecipe::new));
 
+    public static final MapCodec<CropRecipe> LENIENT_CODEC = LenientRecipeCodec.wrap(CODEC, CropRecipe::disabled);
+
     public static final StreamCodec<RegistryFriendlyByteBuf, CropRecipe> STREAM_CODEC = StreamCodec.composite(
-            Ingredient.CONTENTS_STREAM_CODEC, CropRecipe::getSeed,
+            Ingredient.OPTIONAL_CONTENTS_STREAM_CODEC, CropRecipe::getOptionalSeed,
             Ingredient.CONTENTS_STREAM_CODEC.apply(ByteBufCodecs.list()), CropRecipe::getSoils,
             DropEntry.STREAM_CODEC.apply(ByteBufCodecs.list()), CropRecipe::getDrops,
-            CropRecipe::new
+            CropRecipe::fromNetwork
     );
 }
