@@ -180,10 +180,6 @@
       "conditions": [ { "type": "forge:mod_loaded", "modid": "biomeswevegone" } ],
       "value": { "growth_modifier": 0.5 }
     },
-    "biomeswevegone:pale_mud": {
-      "conditions": [ { "type": "forge:mod_loaded", "modid": "biomeswevegone" } ],
-      "value": { "growth_modifier": 0.5 }
-    },
     "biomeswevegone:sandy_dirt": {
       "conditions": [ { "type": "forge:mod_loaded", "modid": "biomeswevegone" } ],
       "value": { "growth_modifier": 0.5 }
